@@ -153,12 +153,45 @@ const Qualification = () => {
                                 <span className="qualification__line"></span>
                             </div>
                             <div className='qualification__right'>
-                                <h3 className="qualification__title">Operations & Tech Manager</h3>
+                                <h3 className="qualification__title">Web Developer</h3>
+                                <span className="qualification__subtitle">
+                                    Charlotte-Mecklenburg Schools
+                                </span>
+                                <div className="qualification__calendar">
+                                    <i className="uil uil-calendar-alt"></i> Sep '26 - present
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="qualification__data">
+                            <div className='qualification__left'>
+                                <h3 className="qualification__title">Application Engineer</h3>
                                 <span className="qualification__subtitle">
                                     Carolinas Courier Services
                                 </span>
                                 <div className="qualification__calendar">
-                                    <i className="uil uil-calendar-alt"></i> Mar '22 - present
+                                    <i className="uil uil-calendar-alt"></i> Nov '24 - Sep '26
+                                </div>
+                            </div>
+                            <div className='qualification__timeline'>
+                                <span className="qualification__rounder"></span>
+                                <span className="qualification__line"></span>
+                            </div>
+                        </div>
+
+                        <div className="qualification__data">
+                            <div></div>
+                            <div className='qualification__timeline'>
+                                <span className="qualification__rounder"></span>
+                                <span className="qualification__line"></span>
+                            </div>
+                            <div className='qualification__right'>
+                                <h3 className="qualification__title">Logistics Operations Manager</h3>
+                                <span className="qualification__subtitle">
+                                    Carolinas Courier Services
+                                </span>
+                                <div className="qualification__calendar">
+                                    <i className="uil uil-calendar-alt"></i> Mar '22 - Oct '24
                                 </div>
                             </div>
                         </div>
@@ -176,23 +209,6 @@ const Qualification = () => {
                             <div className='qualification__timeline'>
                                 <span className="qualification__rounder"></span>
                                 <span className="qualification__line"></span>
-                            </div>
-                        </div>
-
-                        <div className="qualification__data">
-                            <div></div>
-                            <div className='qualification__timeline'>
-                                <span className="qualification__rounder"></span>
-                                <span className="qualification__line"></span>
-                            </div>
-                            <div className='qualification__right'>
-                                <h3 className="qualification__title">Soul Searcher</h3>
-                                <span className="qualification__subtitle">
-                                    Earth
-                                </span>
-                                <div className="qualification__calendar">
-                                    <i className="uil uil-calendar-alt"></i> Sep '99 - ∞
-                                </div>
                             </div>
                         </div>
                     </div>
