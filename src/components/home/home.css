@@ -2,6 +2,44 @@
     margin-top: 0;
 }
 
+/* Animated network canvas behind the hero */
+.home__network {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.home__container,
+.home__social {
+    position: relative;
+    z-index: 1;
+}
+
+.home__img-float {
+    order: 0;
+    animation: home-float 7s ease-in-out infinite;
+}
+
+.home__img-tilt {
+    border-radius: 50%;
+    transform-style: preserve-3d;
+    will-change: transform;
+    box-shadow: 0 25px 60px -15px rgba(76, 29, 149, 0.45), 0 0 0 6px rgba(124, 58, 237, 0.08);
+}
+
+@keyframes home-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home__img-float { animation: none; }
+}
+
 .home__container {
     display: flex;
     justify-content: space-evenly;
@@ -71,6 +109,8 @@
     margin-bottom: var(--mb-3);
 
     border: 3px solid gray;
+    background-color: rgba(245, 245, 245, 0.85);
+    backdrop-filter: blur(2px);
     padding: 1rem;
     border-radius: 15px;
 }
