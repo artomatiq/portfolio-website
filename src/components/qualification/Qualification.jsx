@@ -136,12 +136,12 @@ const Qualification = () => {
                     >
                         <div className="qualification__data">
                             <div className='qualification__left'>
-                                <h3 className="qualification__title">Product Designer</h3>
+                                <h3 className="qualification__title">Web Developer</h3>
                                 <span className="qualification__subtitle">
-                                    sub one
+                                    Charlotte-Mecklenburg Schools
                                 </span>
                                 <div className="qualification__calendar">
-                                    <i className="uil uil-calendar-alt"></i> 2021 - present
+                                    <i className="uil uil-calendar-alt"></i> Sep 2026 – Present
                                 </div>
                             </div>
 
@@ -149,6 +149,8 @@ const Qualification = () => {
                                 <span className="qualification__rounder"></span>
                                 <span className="qualification__line"></span>
                             </div>
+
+                            <div></div>
                         </div>
 
                         <div className="qualification__data">
@@ -160,26 +162,24 @@ const Qualification = () => {
                             </div>
 
                             <div className='qualification__right'>
-                                <h3 className="qualification__title">UX Designer</h3>
+                                <h3 className="qualification__title">Application Engineer</h3>
                                 <span className="qualification__subtitle">
-                                    Apple Inc - Spain
+                                    Carolinas Courier Services
                                 </span>
                                 <div className="qualification__calendar">
-                                    <i className="uil uil-calendar-alt"></i> 2021 - present
+                                    <i className="uil uil-calendar-alt"></i> Nov 2024 – Sep 2026
                                 </div>
                             </div>
-                            
                         </div>
 
                         <div className="qualification__data">
-
                             <div className='qualification__left'>
-                                <h3 className="qualification__title">Web Designer</h3>
+                                <h3 className="qualification__title">Logistics Operations Manager</h3>
                                 <span className="qualification__subtitle">
-                                    Figma - Spain
+                                    Carolinas Courier Services
                                 </span>
                                 <div className="qualification__calendar">
-                                    <i className="uil uil-calendar-alt"></i> 2021 - present
+                                    <i className="uil uil-calendar-alt"></i> Mar 2022 – Oct 2024
                                 </div>
                             </div>
 
@@ -189,6 +189,25 @@ const Qualification = () => {
                             </div>
 
                             <div></div>
+                        </div>
+
+                        <div className="qualification__data">
+                            <div></div>
+
+                            <div className='qualification__timeline'>
+                                <span className="qualification__rounder"></span>
+                                <span className="qualification__line"></span>
+                            </div>
+
+                            <div className='qualification__right'>
+                                <h3 className="qualification__title">Restaurant Tech Manager</h3>
+                                <span className="qualification__subtitle">
+                                    Ararat17 Restaurant
+                                </span>
+                                <div className="qualification__calendar">
+                                    <i className="uil uil-calendar-alt"></i> Mar 2020 – Feb 2022
+                                </div>
+                            </div>
                         </div>
 
                     </div>
