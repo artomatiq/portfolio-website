@@ -4,12 +4,58 @@
     column-gap: 4rem;
 }
 
-.about__img {
-    width: 350px;
-    border-radius: 1.5rem;
+/* Round photo with a slowly rotating gradient ring and soft glow */
+.about__frame {
+    position: relative;
     justify-self: center;
     align-self: flex-start;
     margin-top: 1rem;
+    padding: 6px;
+    border-radius: 50%;
+    isolation: isolate;
+}
+
+.about__frame::before,
+.about__frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #7c3aed, #3b82f6, #06b6d4, #a855f7, #ec4899, #7c3aed);
+    animation: about-ring-spin 8s linear infinite;
+    z-index: -1;
+}
+
+.about__frame::after {
+    inset: -4px;
+    filter: blur(18px);
+    opacity: 0.45;
+    z-index: -2;
+}
+
+.about__img {
+    display: block;
+    width: 350px;
+    border-radius: 50%;
+    border: 5px solid var(--body-color);
+    transition: transform 0.4s ease;
+}
+
+.about__frame:hover .about__img {
+    transform: scale(1.03);
+}
+
+@keyframes about-ring-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about__frame::before,
+    .about__frame::after {
+        animation: none;
+    }
 }
 
 .about__title {

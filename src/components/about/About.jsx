@@ -9,7 +9,9 @@ const About = () => {
             <h2 className="section__title hide"><span className="hide">About Me</span></h2>
 
             <div className="about__container container subsection grid hide">
-                <img src={AboutImg} alt="" className="about__img" />
+                <div className="about__frame">
+                    <img src={AboutImg} alt="Art Vardanyan" className="about__img" />
+                </div>
 
                 <div className="about__data">
 
