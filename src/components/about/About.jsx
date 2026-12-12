@@ -17,7 +17,7 @@ const About = () => {
                         Drawing from a unique array of knowledge, skills, and experience — a Bachelor's degree in Neuroscience from UCLA, an AWS Machine Learning (Specialty) certification, an AWS Solutions Architect (Associate) certification, an AWS AI Practitioner certification, and a full-stack web development certificate — I build applied AI and cloud systems that solve real operational problems.
                     </p>
 
-                    <a download='' href={CV} className="button button--flex download-cv">Download CV
+                    <a download='Art_Vardanyan_Resume.pdf' href={CV} className="button button--flex download-cv">Download CV
                         <svg
                             className="button__icon"
                             xmlns="http://www.w3.org/2000/svg"
