@@ -18,7 +18,7 @@ const NetworkBackground = () => {
         let visible = true;
 
         const resize = () => {
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
             width = canvas.offsetWidth;
             height = canvas.offsetHeight;
             canvas.width = width * dpr;
@@ -72,25 +72,44 @@ const NetworkBackground = () => {
                 }
             }
 
+            // Batch lines into a few color/alpha buckets: far fewer canvas state changes per frame.
+            const LEVELS = 5;
+            const buckets = new Map();
+            const add = (c, alpha, x1, y1, x2, y2) => {
+                const lvl = Math.min(LEVELS - 1, Math.floor(alpha * LEVELS));
+                const key = c + "|" + lvl;
+                let arr = buckets.get(key);
+                if (!arr) { arr = []; buckets.set(key, arr); }
+                arr.push(x1, y1, x2, y2);
+            };
+            const maxD2 = maxD * maxD;
             for (let i = 0; i < points.length; i++) {
                 const a = points[i];
                 for (let j = i + 1; j < points.length; j++) {
                     const b = points[j];
-                    const d = Math.hypot(a.x - b.x, a.y - b.y);
-                    if (d < maxD) {
-                        ctx.strokeStyle = `rgba(${a.c}, ${0.3 * (1 - d / maxD)})`;
-                        ctx.lineWidth = 1;
-                        ctx.beginPath();
-                        ctx.moveTo(a.x, a.y);
-                        ctx.lineTo(b.x, b.y);
-                        ctx.stroke();
-                    }
+                    const dx = a.x - b.x;
+                    const dy = a.y - b.y;
+                    const d2 = dx * dx + dy * dy;
+                    if (d2 < maxD2) add(a.c, 1 - Math.sqrt(d2) / maxD, a.x, a.y, b.x, b.y);
                 }
-                if (pointer.x !== null) {
+            }
+            ctx.lineWidth = 1;
+            for (const [key, arr] of buckets) {
+                const [c, lvl] = key.split("|");
+                ctx.strokeStyle = `rgba(${c}, ${(0.3 * (+lvl + 0.5)) / LEVELS})`;
+                ctx.beginPath();
+                for (let k = 0; k < arr.length; k += 4) {
+                    ctx.moveTo(arr[k], arr[k + 1]);
+                    ctx.lineTo(arr[k + 2], arr[k + 3]);
+                }
+                ctx.stroke();
+            }
+            if (pointer.x !== null) {
+                ctx.lineWidth = 1.2;
+                for (const a of points) {
                     const d = Math.hypot(a.x - pointer.x, a.y - pointer.y);
                     if (d < 190) {
                         ctx.strokeStyle = `rgba(${a.c}, ${0.5 * (1 - d / 190)})`;
-                        ctx.lineWidth = 1.2;
                         ctx.beginPath();
                         ctx.moveTo(a.x, a.y);
                         ctx.lineTo(pointer.x, pointer.y);
