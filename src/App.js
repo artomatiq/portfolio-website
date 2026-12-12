@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import './App.css';
 import PreLoader from './components/loading-screen/PreLoader';
 import Header from './components/header/Header';
+import NetworkBackground from './components/network/NetworkBackground';
 import Home from './components/home/Home';
 import Portfolio from './components/projects/Projects';
 import About from './components/about/About';
@@ -40,6 +41,7 @@ function App() {
   return (
     <>
       <PreLoader />
+      <NetworkBackground />
       <Header/>
 
       <main className='main'>

@@ -3,7 +3,6 @@ import './home.css';
 import Social from "./Social";
 import Data from "./Data";
 import ScrollDown from "./ScrollDown";
-import HeroNetwork from "./HeroNetwork";
 
 
 const Home = () => {
@@ -44,7 +43,6 @@ const Home = () => {
 
     return (
         <section className="home section" id="home">
-            <HeroNetwork />
             <Social />
 
             <div className="home__container">

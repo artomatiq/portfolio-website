@@ -1,8 +1,8 @@
 import React, { useEffect, useRef } from "react";
 
-// Continuously drifting "neural network" of points behind the hero.
+// Continuously drifting "neural network" of points fixed behind the whole site.
 // Nearby points link up; points near the cursor (or touch) link to it and get pulled in slightly.
-const HeroNetwork = () => {
+const NetworkBackground = () => {
     const canvasRef = useRef(null);
 
     useEffect(() => {
@@ -160,7 +160,7 @@ const HeroNetwork = () => {
         };
     }, []);
 
-    return <canvas ref={canvasRef} className="home__network" aria-hidden="true" />;
+    return <canvas ref={canvasRef} className="network-bg" aria-hidden="true" />;
 };
 
-export default HeroNetwork;
+export default NetworkBackground;

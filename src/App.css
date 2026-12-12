@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Press+Start+2P&family=Tiny5&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Press+Start+2P&family=Tiny5&display=swap');
 
 :root {
   --header-height: 3rem;
@@ -13,6 +13,7 @@
 
 
   --body-font: 'Poppins', sans-serif;
+  --tech-font: 'Space Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
   --big-font-size: 3.5rem;
   --h1-font-size: 2.5rem;
@@ -88,6 +89,30 @@
   h1, h2 {
     color: var(--title-color);
     font-weight: var(--font-semi-bold);
+  }
+
+  /* Techy monospace for headings and UI; paragraphs stay in the body font for readability */
+  h1, h2, h3, h4,
+  .nav__logo, .nav__link, .button, .project-button, .footer__title, .footer__link,
+  .section__title, .section__subtitle, .qualification__button, .qualification__calendar,
+  .skills__title, .skills__name, .home__subtitle {
+    font-family: var(--tech-font);
+    letter-spacing: -0.01em;
+  }
+
+  /* Interactive network canvas fixed behind every section */
+  .network-bg {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .main, .footer {
+    position: relative;
+    z-index: 1;
   }
 
   h3 {

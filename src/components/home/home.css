@@ -2,17 +2,6 @@
     margin-top: 0;
 }
 
-/* Animated network canvas behind the hero */
-.home__network {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    z-index: 0;
-    pointer-events: none;
-}
-
 .home__container,
 .home__social {
     position: relative;
@@ -126,6 +115,16 @@
 
 .home__title.show {
     opacity: 1;
+}
+
+.home__caret {
+    display: inline-block;
+    margin-left: 4px;
+    animation: home-caret 1.1s steps(1) infinite;
+}
+
+@keyframes home-caret {
+    50% { opacity: 0; }
 }
 
 .home__subtitle.hide {
