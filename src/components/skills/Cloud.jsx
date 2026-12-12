@@ -3,71 +3,63 @@ import React from "react";
 const Cloud = () => {
     return (
         <div className="skills__content skills__cloud">
-            <h3 className="skills__title">Cloud</h3>
+            <h3 className="skills__title">Cloud (AWS)</h3>
 
             <div className="skills__box cloud">
                 <div className="skills__group">
                     <div className="skills__data">
                         <i className="bx bx-badge-check"></i>
                         <div className="skills__pair">
-                            <h3 className="skills__name">EC2, Lambda, ECS, EKS</h3>
-                            {/* <span className="skills__level">proficient</span> */}
+                            <h3 className="skills__name">Lambda & API Gateway</h3>
                         </div>
                     </div>
 
                     <div className="skills__data">
                         <i className="bx bx-badge-check"></i>
                         <div className="skills__pair">
-                            <h3 className="skills__name">S3, DynamoDB, RDS</h3>
-                            {/* <span className="skills__level">proficient</span> */}
+                            <h3 className="skills__name">DynamoDB & S3</h3>
                         </div>
                     </div>
 
                     <div className="skills__data">
                         <i className="bx bx-badge-check"></i>
                         <div className="skills__pair">
-                            <h3 className="skills__name">Networking & VPC</h3>
-                            {/* <span className="skills__level">proficient</span> */}
+                            <h3 className="skills__name">SQS, SES & EventBridge</h3>
                         </div>
                     </div>
 
                     <div className="skills__data">
                         <i className="bx bx-badge-check"></i>
                         <div className="skills__pair">
-                            <h3 className="skills__name">Security</h3>
-                            {/* <span className="skills__level">proficient</span> */}
+                            <h3 className="skills__name">EC2 & IAM</h3>
                         </div>
                     </div>
 
                     <div className="skills__data">
                         <i className="bx bx-badge-check"></i>
                         <div className="skills__pair">
-                            <h3 className="skills__name">Reliability</h3>
-                            {/* <span className="skills__level">intermediate</span> */}
+                            <h3 className="skills__name">Secrets Manager & SSM</h3>
                         </div>
                     </div>
 
                     <div className="skills__data">
                         <i className="bx bx-badge-check"></i>
-                        <div>
-                            <h3 className="skills__name">High Availability</h3>
-                            {/* <span className="skills__level">proficient</span> */}
+                        <div className="skills__pair">
+                            <h3 className="skills__name">AWS SAM & Terraform</h3>
                         </div>
                     </div>
 
                     <div className="skills__data">
                         <i className="bx bx-badge-check"></i>
-                        <div>
-                            <h3 className="skills__name">Fault Tolerance</h3>
-                            {/* <span className="skills__level">proficient</span> */}
+                        <div className="skills__pair">
+                            <h3 className="skills__name">Event-Driven Architecture</h3>
                         </div>
                     </div>
 
                     <div className="skills__data">
                         <i className="bx bx-badge-check"></i>
-                        <div>
-                            <h3 className="skills__name">Cost Optimization</h3>
-                            {/* <span className="skills__level">proficient</span> */}
+                        <div className="skills__pair">
+                            <h3 className="skills__name">Idempotency & Dead-Letter Retries</h3>
                         </div>
                     </div>
                 </div>

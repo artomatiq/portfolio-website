@@ -10,67 +10,58 @@ const ML = () => {
                     <div className="skills__data">
                         <i className="bx bx-badge-check"></i>
                         <div className="skills__pair">
-                            <h3 className="skills__name">AI & Machine Learning</h3>
-                            {/* <span className="skills__level">proficient</span> */}
+                            <h3 className="skills__name">Amazon Bedrock</h3>
                         </div>
                     </div>
 
                     <div className="skills__data">
                         <i className="bx bx-badge-check"></i>
                         <div className="skills__pair">
-                            <h3 className="skills__name">Amazon Bedrock & SageMaker</h3>
-                            {/* <span className="skills__level">proficient</span> */}
+                            <h3 className="skills__name">LLM Extraction & Verification</h3>
                         </div>
                     </div>
 
                     <div className="skills__data">
                         <i className="bx bx-badge-check"></i>
                         <div className="skills__pair">
-                            <h3 className="skills__name">Generative AI</h3>
-                            {/* <span className="skills__level">proficient</span> */}
+                            <h3 className="skills__name">Prompt Engineering</h3>
                         </div>
                     </div>
 
                     <div className="skills__data">
                         <i className="bx bx-badge-check"></i>
                         <div className="skills__pair">
-                            <h3 className="skills__name">Foundation Models</h3>
-                            {/* <span className="skills__level">proficient</span> */}
+                            <h3 className="skills__name">OCR (Textract, OpenCV)</h3>
                         </div>
                     </div>
 
                     <div className="skills__data">
                         <i className="bx bx-badge-check"></i>
                         <div className="skills__pair">
-                            <h3 className="skills__name">Data Engineering</h3>
-                            {/* <span className="skills__level">intermediate</span> */}
+                            <h3 className="skills__name">SageMaker</h3>
                         </div>
                     </div>
 
                     <div className="skills__data">
                         <i className="bx bx-badge-check"></i>
                         <div className="skills__pair">
-                            <h3 className="skills__name">Model Training/Evaluation/Deployment</h3>
-                            {/* <span className="skills__level">intermediate</span> */}
+                            <h3 className="skills__name">Data Annotation (Labelbox)</h3>
                         </div>
                     </div>
 
                     <div className="skills__data">
                         <i className="bx bx-badge-check"></i>
                         <div className="skills__pair">
-                            <h3 className="skills__name">Hyperparameter Tuning</h3>
-                            {/* <span className="skills__level">intermediate</span> */}
+                            <h3 className="skills__name">Generative AI & Foundation Models</h3>
                         </div>
                     </div>
 
                     <div className="skills__data">
                         <i className="bx bx-badge-check"></i>
-                        <div>
-                            <h3 className="skills__name">Responsible AI Principles</h3>
-                            {/* <span className="skills__level">proficient</span> */}
+                        <div className="skills__pair">
+                            <h3 className="skills__name">Responsible AI</h3>
                         </div>
                     </div>
-
                 </div>
             </div>
 

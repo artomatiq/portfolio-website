@@ -10,16 +10,14 @@ const Backend = () => {
                     <div className="skills__data">
                         <i className="bx bx-badge-check"></i>
                         <div className="skills__pair">
-                            <h3 className="skills__name">Node</h3>
-                            {/* <span className="skills__level">proficient</span> */}
+                            <h3 className="skills__name">Node.js & Express</h3>
                         </div>
                     </div>
 
                     <div className="skills__data">
                         <i className="bx bx-badge-check"></i>
                         <div className="skills__pair">
-                            <h3 className="skills__name">Express</h3>
-                            {/* <span className="skills__level">proficient</span> */}
+                            <h3 className="skills__name">Python</h3>
                         </div>
                     </div>
 
@@ -27,31 +25,27 @@ const Backend = () => {
                         <i className="bx bx-badge-check"></i>
                         <div className="skills__pair">
                             <h3 className="skills__name">SQL</h3>
-                            {/* <span className="skills__level">intermediate</span> */}
                         </div>
                     </div>
 
                     <div className="skills__data">
                         <i className="bx bx-badge-check"></i>
-                        <div>
-                            <h3 className="skills__name">RESTful APIs</h3>
-                            {/* <span className="skills__level">proficient</span> */}
+                        <div className="skills__pair">
+                            <h3 className="skills__name">REST APIs & JWT</h3>
                         </div>
                     </div>
 
                     <div className="skills__data">
                         <i className="bx bx-badge-check"></i>
-                        <div>
-                            <h3 className="skills__name">JWT</h3>
-                            {/* <span className="skills__level">proficient</span> */}
+                        <div className="skills__pair">
+                            <h3 className="skills__name">PowerShell</h3>
                         </div>
                     </div>
 
                     <div className="skills__data">
                         <i className="bx bx-badge-check"></i>
-                        <div>
-                            <h3 className="skills__name">SQL</h3>
-                            {/* <span className="skills__level">proficient</span> */}
+                        <div className="skills__pair">
+                            <h3 className="skills__name">Google Apps Script</h3>
                         </div>
                     </div>
                 </div>
