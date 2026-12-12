@@ -1,12 +1,12 @@
 import React, { useEffect } from 'react';
 import './projects.css';
 
-import ccsExpeditedImg from '../../assets/ccs-expedited.png'
-import activityImg from '../../assets/activity-brainstorm.png'
+import fourkitesImg from '../../assets/fourkites-dispatch-bot.jpg'
+import e2openImg from '../../assets/e2open-freight-bots.jpg'
+import schoolLinksImg from '../../assets/servicenow-school-links.jpg'
 
 import tweetyBirdVid from '../../assets/trimmed.mp4'
 import ccsWebsiteDemoVid from '../../assets/CCS_Website_Demo.mp4'
-import friendslistVid from '../../assets/auth-friendslist.mp4'
 
 
 const Portfolio = () => {
@@ -21,9 +21,6 @@ const Portfolio = () => {
         window.open('https://carolinascourier.com/', '_blank')
     }
 
-    const handleCcsClick = () => {
-        window.open('https://ccs-expedited.vercel.app/', '_blank');
-    };
 
     useEffect(() => {
 
@@ -90,17 +87,42 @@ const Portfolio = () => {
                     </div>
                 </div>
 
-                <div className='project-container tweety'>
+                <div className='project-container fourkites'>
                     <div className="project-image">
-                        {/* <video className='project hide' id='tweety-bird' src={tweetyBirdVid} draggable="false" loop autoPlay muted playsInline onClick={handleTweetyClick} /> */}
-                        <video className='project' id='tweety-bird' src={tweetyBirdVid} draggable="false" loop autoPlay muted playsInline onClick={handleTweetyClick} />
+                        <img className='project' src={fourkitesImg} alt='AI dispatch bot architecture diagram' draggable="false" />
                     </div>
                     <div className="project-info">
-                        <h2 className='project-title hide'>Tweety Bird: The X-Scape</h2>
-                        <p className='project-description tweety hide'>A Twitter vs Elon Musk's X rivalry themed clone of the popular game Flappy Bird—developed using HTML, CSS and JavaScript.</p>
+                        <h2 className='project-title hide'>AI Dispatch Bot</h2>
+                        <p className='project-description tweety hide'>An email bot that removes a manual dispatch step for a trucking company. An admin forwards a load email, Amazon Bedrock (DeepSeek) extracts the load ID and driver, and the bot assigns the driver's phone as the tracking asset through the FourKites API, then replies with the result. Built on SES, S3, SQS and an EC2 worker with a static Elastic IP to meet FourKites' IP allowlist, all provisioned with Terraform.</p>
                         <div className="project-buttons hide">
-                            <a href="https://github.com/artomatiq/tweetie-bird" className="project-button hide" rel="noreferrer" target="_blank">CODE   <i className="uil uil-github-alt"></i></a>
-                            <a href="https://tweety-bird.vercel.app/" className="project-button hide" rel="noreferrer" target="_blank">TRY IT   <i className="uil uil-play"></i></a>
+                            <a href="https://github.com/artomatiq/fourkites-driver-dispatcher" className="project-button hide" rel="noreferrer" target="_blank">CODE   <i className="uil uil-github-alt"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div className='project-container e2open'>
+                    <div className="project-image">
+                        <img className='project' src={e2openImg} alt='e2open freight bots architecture diagram' draggable="false" />
+                    </div>
+                    <div className="project-info">
+                        <h2 className='project-title hide'>e2open Freight Bots</h2>
+                        <p className='project-description tweety hide'>Two serverless bots that automate the mechanical side of freight bidding and tender acceptance. I reverse-engineered e2open's undocumented carrier portal from browser traffic and built a raw-HTTP Python client (no headless browser) shared by both SES → S3 → Lambda services. Amazon Bedrock verifies every email before any action, and no bid is placed without an explicit human &quot;yes&quot;.</p>
+                        <div className="project-buttons hide">
+                            <a href="https://github.com/artomatiq/e2open-freight-bidder" className="project-button hide" rel="noreferrer" target="_blank">BIDDER   <i className="uil uil-github-alt"></i></a>
+                            <a href="https://github.com/artomatiq/e2open-tender-accepter" className="project-button hide" rel="noreferrer" target="_blank">ACCEPTER   <i className="uil uil-github-alt"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div className='project-container school-links'>
+                    <div className="project-image">
+                        <img className='project' src={schoolLinksImg} alt='School links Chrome extension on a sample ticket' draggable="false" />
+                    </div>
+                    <div className="project-info">
+                        <h2 className='project-title hide'>ServiceNow School Links Extension</h2>
+                        <p className='project-description tweety hide'>A Chrome extension built for a large school district's web team. Open a ServiceNow ticket, press Alt+Shift+F, and it reads the ticket's location, fuzzy-matches it to the right school, and lists that school's website admin links. Finding the right page goes from minutes to seconds, and the district web team has adopted it.</p>
+                        <div className="project-buttons hide">
+                            <a href="https://github.com/artomatiq/finalsite-school-links" className="project-button hide" rel="noreferrer" target="_blank">CODE   <i className="uil uil-github-alt"></i></a>
                         </div>
                     </div>
                 </div>
@@ -120,50 +142,17 @@ const Portfolio = () => {
                     </div>
                 </div>
 
-                <div className='project-container ccs-expedited'>
+                <div className='project-container tweety'>
                     <div className="project-image">
-                        {/* <img className='project hide' src={ccsExpeditedImg} alt='project snapshot' draggable="false" onClick={handleCcsClick} /> */}
-                        <img className='project' src={ccsExpeditedImg} alt='project snapshot' draggable="false" onClick={handleCcsClick} />
+                        {/* <video className='project hide' id='tweety-bird' src={tweetyBirdVid} draggable="false" loop autoPlay muted playsInline onClick={handleTweetyClick} /> */}
+                        <video className='project' id='tweety-bird' src={tweetyBirdVid} draggable="false" loop autoPlay muted playsInline onClick={handleTweetyClick} />
                     </div>
                     <div className="project-info">
-                        <h2 className='project-title hide'>
-                            Courier Admin Dash
-                            <p>still in development...</p>
-                        </h2>
-                        <p className='project-description ccs-expedited hide'>An admin panel for Carolina's Courier Services. The frontend is built with HTML, CSS, JavaScript and React. On the backend, we have Node, Express and MySQL. The driver version of the app implements clock-in functionality, generating time logs in a MySQL database, which the admin then uses to track real-time activity and generate reports. The admin can also assign hourly rates to drivers and easily manage accounts payable.</p>
+                        <h2 className='project-title hide'>Tweety Bird: The X-Scape</h2>
+                        <p className='project-description tweety hide'>A Twitter vs Elon Musk's X rivalry themed clone of the popular game Flappy Bird—developed using HTML, CSS and JavaScript.</p>
                         <div className="project-buttons hide">
-                            <a href="https://github.com/artomatiq/ccs-expedited" className="project-button hide" rel="noreferrer" target="_blank">CODE   <i className="uil uil-github-alt"></i></a>
-                            <a href="https://ccs-expedited.vercel.app/" className="project-button hide" rel="noreferrer" target="_blank">TRY IT   <i className="uil uil-eye"></i></a>
-                        </div>
-                    </div>
-                </div>
-
-                <div className='project-container friendslist'>
-                    <div className="project-image">
-                        {/* <video className='project hide' id='tweetyBird' src={friendslistVid} draggable="false" loop autoPlay muted playsInline /> */}
-                        <video className='project' id='tweetyBird' src={friendslistVid} draggable="false" loop autoPlay muted playsInline />
-                    </div>
-                    <div className="project-info">
-                        <h2 className='project-title hide'>Auth Friendslist</h2>
-                        <p className='project-description friendslist hide'>Features client authorization using localStorage and CRUD functional operations. After logging in, a user is able to fetch a list of friends from the server and add custom friends using a form. For testing of the routes, HTTPie was used.</p>
-                        <div className="project-buttons hide">
-                            <a href="https://github.com/artomatiq/web-module-project-client-auth" className="project-button hide" rel="noreferrer" target="_blank">CODE   <i className="uil uil-github-alt"></i></a>
-                            {/* <a href="#" className="project-button hide" rel="noreferrer" target="_blank">DEMO   <i className="uil uil-eye"></i></a> */}
-                        </div>
-                    </div>
-                </div>
-
-                <div className='project-container activity'>
-                    <div className="project-image">
-                        {/* <img className='project hide' src={activityImg} alt='project snapshot' draggable="false" /> */}
-                        <img className='project' src={activityImg} alt='project snapshot' draggable="false" />
-                    </div>
-                    <div className="project-info">
-                        <h2 className='project-title hide'>Activity API</h2>
-                        <p className='project-description activity hide'>A single-page React application made using Redux for generating random activities from an API based on the number of participants, activity type, and price. Middleware are used for creating asynchronous action creators and implementing conditional rendering of multiple interdependent components.</p>
-                        <div className="project-buttons hide">
-                            <a href="https://github.com/artomatiq/web-module-project-async-redux" className="project-button hide" rel="noreferrer" target="_blank">CODE   <i className="uil uil-github-alt"></i></a>
-                            {/* <a href="#" className="project-button hide" rel="noreferrer" target="_blank">DEMO   <i className="uil uil-eye"></i></a> */}
+                            <a href="https://github.com/artomatiq/tweetie-bird" className="project-button hide" rel="noreferrer" target="_blank">CODE   <i className="uil uil-github-alt"></i></a>
+                            <a href="https://tweety-bird.vercel.app/" className="project-button hide" rel="noreferrer" target="_blank">TRY IT   <i className="uil uil-play"></i></a>
                         </div>
                     </div>
                 </div>
