@@ -39,7 +39,7 @@ const Data = () => {
                 Hello, I'm Art.
                 <br />
                 <br />
-                Fullstack engineer, AWS cloud & AI/ML enthusiast from Charlotte, NC.
+                I build production AWS serverless and applied AI systems in Charlotte, NC.
                 <br />
                 <br />
                 Let your stumbling upon this page be the start of something great!
