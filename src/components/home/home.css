@@ -55,10 +55,6 @@
     grid-template-columns: max-content;
     justify-items: center;
     row-gap: 1.25rem;
-    padding: 0.9rem 0.6rem;
-    border-radius: 999px;
-    background-color: rgba(245, 245, 245, 0.92);
-    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
 }
 
 .home__social::after {
@@ -70,11 +66,13 @@
 }
 
 .home__social-icon {
-    transition: transform 0.2s ease, color 0.2s ease;
+    transition: transform 0.2s ease, color 0.2s ease, text-shadow 0.2s ease;
+    text-shadow: 0 0 10px rgba(124, 58, 237, 0.55), 0 0 22px rgba(6, 182, 212, 0.35);
 }
 
 .home__social-icon:hover {
     transform: translateY(-2px);
+    text-shadow: 0 0 12px rgba(124, 58, 237, 0.8), 0 0 28px rgba(6, 182, 212, 0.6);
 }
 
 .home__social-icon {
@@ -452,8 +450,7 @@
 } */
 @media screen and (max-width: 576px) {
     .home__social {
-        left: 6px;
-        padding: 0.6rem 0.35rem;
+        left: 10px;
         row-gap: 1rem;
     }
 

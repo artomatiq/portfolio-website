@@ -16,15 +16,18 @@ const NetworkBackground = () => {
         let points = [];
         let frameId = null;
         let visible = true;
+        let maxPoints = 95;
+        let last = performance.now();
+        let slowFrames = 0;
 
         const resize = () => {
-            const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+            const dpr = 1;
             width = canvas.offsetWidth;
             height = canvas.offsetHeight;
             canvas.width = width * dpr;
             canvas.height = height * dpr;
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            const count = Math.round(Math.min(110, Math.max(35, (width * height) / 14000)));
+            const count = Math.round(Math.min(maxPoints, Math.max(30, (width * height) / 16000)));
             points = Array.from({ length: count }, () => ({
                 x: Math.random() * width,
                 y: Math.random() * height,
@@ -37,7 +40,7 @@ const NetworkBackground = () => {
 
         const linkDist = () => Math.min(150, Math.max(95, width / 11));
 
-        const draw = () => {
+        const draw = (dt = 1) => {
             ctx.clearRect(0, 0, width, height);
             const maxD = linkDist();
 
@@ -47,15 +50,16 @@ const NetworkBackground = () => {
                         const dx = pointer.x - p.x;
                         const dy = pointer.y - p.y;
                         const d = Math.hypot(dx, dy);
-                        if (d < 180 && d > 1) {
-                            p.vx += (dx / d) * 0.012;
-                            p.vy += (dy / d) * 0.012;
+                        if (d < 200 && d > 1) {
+                            p.vx += (dx / d) * 0.03 * dt;
+                            p.vy += (dy / d) * 0.03 * dt;
                         }
                     }
                     const speed = Math.hypot(p.vx, p.vy);
-                    if (speed > 0.9) {
-                        p.vx *= 0.9 / speed;
-                        p.vy *= 0.9 / speed;
+                    const maxSpeed = pointer.x !== null ? 1.6 : 0.9;
+                    if (speed > maxSpeed) {
+                        p.vx *= maxSpeed / speed;
+                        p.vy *= maxSpeed / speed;
                     }
                     p.vx *= 0.995;
                     p.vy *= 0.995;
@@ -63,8 +67,8 @@ const NetworkBackground = () => {
                         p.vx += (Math.random() - 0.5) * 0.05;
                         p.vy += (Math.random() - 0.5) * 0.05;
                     }
-                    p.x += p.vx;
-                    p.y += p.vy;
+                    p.x += p.vx * dt;
+                    p.y += p.vy * dt;
                     if (p.x < 0 || p.x > width) p.vx *= -1;
                     if (p.y < 0 || p.y > height) p.vy *= -1;
                     p.x = Math.max(0, Math.min(width, p.x));
@@ -126,11 +130,22 @@ const NetworkBackground = () => {
             }
         };
 
-        const loop = () => {
-            draw();
+        // Time-based motion (same speed at any frame rate) + auto-thinning on slow machines.
+        const loop = (now) => {
+            const elapsed = now - last;
+            last = now;
+            const dt = Math.min(elapsed / 16.67, 3);
+            if (elapsed > 24) slowFrames++; else slowFrames = Math.max(0, slowFrames - 1);
+            if (slowFrames > 30 && points.length > 30) {
+                points.length = Math.max(30, Math.round(points.length * 0.75));
+                maxPoints = points.length;
+                slowFrames = 0;
+            }
+            draw(dt);
             frameId = visible && !document.hidden && !reduceMotion ? requestAnimationFrame(loop) : null;
         };
         const start = () => {
+            last = performance.now();
             if (frameId === null && !reduceMotion) frameId = requestAnimationFrame(loop);
         };
 
