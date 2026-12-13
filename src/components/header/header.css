@@ -241,3 +241,71 @@
         transform: scaleX(1);
     }
 }
+
+/* Phones/tablets: same treatment for the bottom bar, mirrored (hairline on the top edge).
+   No backdrop-filter, to keep the dot canvas smooth. */
+@media screen and (max-width: 768px) {
+    .header {
+        background-color: transparent;
+        transition: background-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .header::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(124, 58, 237, 0.7) 20%, rgba(6, 182, 212, 0.7) 80%, transparent);
+        opacity: 0;
+        transition: opacity 0.35s ease;
+    }
+
+    .header--scrolled {
+        background-color: hsla(var(--hue), var(--sat), 96%, 0.97);
+        box-shadow: 0 -6px 24px rgba(17, 24, 39, 0.08);
+    }
+
+    .header--scrolled::before {
+        opacity: 1;
+    }
+
+    /* the menu sheet gets the same gradient edge */
+    .nav__menu::before {
+        content: '';
+        position: absolute;
+        left: 1.5rem;
+        right: 1.5rem;
+        top: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(124, 58, 237, 0.7) 20%, rgba(6, 182, 212, 0.7) 80%, transparent);
+    }
+
+    .nav__link {
+        position: relative;
+        padding-bottom: 0.35rem;
+    }
+
+    .nav__link::after {
+        content: '';
+        position: absolute;
+        left: 20%;
+        right: 20%;
+        bottom: 0;
+        height: 2px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, #7c3aed, #06b6d4);
+        box-shadow: 0 0 8px rgba(124, 58, 237, 0.55);
+        transform: scaleX(0);
+        transition: transform 0.3s ease;
+    }
+
+    .active-link {
+        color: var(--title-color-dark);
+    }
+
+    .active-link::after {
+        transform: scaleX(1);
+    }
+}
