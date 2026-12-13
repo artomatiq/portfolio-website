@@ -223,6 +223,12 @@ const NetworkBackground = () => {
         start();
         observer.observe(canvas);
         window.addEventListener("resize", resize);
+        // iOS can change the canvas's CSS box without firing a window resize (e.g. when the
+        // preloader unlocks scrolling), which left a stretched, blurry backing store until the
+        // first scroll. Watching the element itself keeps backing and CSS size in sync.
+        const sizeObserver = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => resize()) : null;
+        if (sizeObserver) sizeObserver.observe(canvas);
+        window.addEventListener("load", resize);
         window.addEventListener("pointermove", onMouseMove);
         window.addEventListener("touchstart", onTouchStart, { passive: true });
         window.addEventListener("touchmove", onTouchMove, { passive: true });
@@ -234,6 +240,8 @@ const NetworkBackground = () => {
             if (frameId !== null) cancelAnimationFrame(frameId);
             observer.disconnect();
             window.removeEventListener("resize", resize);
+            window.removeEventListener("load", resize);
+            if (sizeObserver) sizeObserver.disconnect();
             window.removeEventListener("pointermove", onMouseMove);
             window.removeEventListener("touchstart", onTouchStart);
             window.removeEventListener("touchmove", onTouchMove);
