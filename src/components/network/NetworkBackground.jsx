@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from "react";
 
 // Continuously drifting "neural network" of points fixed behind the whole site.
-// Nearby points link up; points near the cursor (or touch) link to it and get pulled in slightly.
+// Nearby points link up; points near the mouse cursor (or a quick tap on touch screens) link to it and get pulled in.
 const NetworkBackground = () => {
     const canvasRef = useRef(null);
 
@@ -10,7 +10,11 @@ const NetworkBackground = () => {
         const ctx = canvas.getContext("2d");
         const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const colors = ["124, 58, 237", "59, 130, 246", "6, 182, 212", "168, 85, 247"];
-        const pointer = { x: null, y: null };
+        const pointer = { x: null, y: null }; // mouse only
+        // Touch: only a quick tap creates a short "gravity pulse"; drags/scrolls are ignored.
+        const pulse = { x: 0, y: 0, start: 0, end: 0 };
+        const PULSE_MS = 900;
+        const touch = { x: 0, y: 0, t: 0, moved: false };
         let width = 0;
         let height = 0;
         let points = [];
@@ -43,20 +47,32 @@ const NetworkBackground = () => {
         const draw = (dt = 1) => {
             ctx.clearRect(0, 0, width, height);
             const maxD = linkDist();
+            // Active attractor: the mouse, or a fading tap pulse.
+            let ax = null, ay = null, strength = 0;
+            if (pointer.x !== null) {
+                ax = pointer.x; ay = pointer.y; strength = 1;
+            } else {
+                const now = performance.now();
+                if (now < pulse.end) {
+                    ax = pulse.x; ay = pulse.y;
+                    strength = 1 - (now - pulse.start) / PULSE_MS;
+                }
+            }
+            const pull = pointer.x !== null ? 0.03 : 0.06 * strength;
 
             for (const p of points) {
                 if (!reduceMotion) {
-                    if (pointer.x !== null) {
-                        const dx = pointer.x - p.x;
-                        const dy = pointer.y - p.y;
+                    if (ax !== null) {
+                        const dx = ax - p.x;
+                        const dy = ay - p.y;
                         const d = Math.hypot(dx, dy);
                         if (d < 200 && d > 1) {
-                            p.vx += (dx / d) * 0.03 * dt;
-                            p.vy += (dy / d) * 0.03 * dt;
+                            p.vx += (dx / d) * pull * dt;
+                            p.vy += (dy / d) * pull * dt;
                         }
                     }
                     const speed = Math.hypot(p.vx, p.vy);
-                    const maxSpeed = pointer.x !== null ? 1.6 : 0.9;
+                    const maxSpeed = ax !== null ? 0.9 + 0.7 * strength : 0.9;
                     if (speed > maxSpeed) {
                         p.vx *= maxSpeed / speed;
                         p.vy *= maxSpeed / speed;
@@ -108,15 +124,15 @@ const NetworkBackground = () => {
                 }
                 ctx.stroke();
             }
-            if (pointer.x !== null) {
+            if (ax !== null) {
                 ctx.lineWidth = 1.2;
                 for (const a of points) {
-                    const d = Math.hypot(a.x - pointer.x, a.y - pointer.y);
+                    const d = Math.hypot(a.x - ax, a.y - ay);
                     if (d < 190) {
-                        ctx.strokeStyle = `rgba(${a.c}, ${0.5 * (1 - d / 190)})`;
+                        ctx.strokeStyle = `rgba(${a.c}, ${0.5 * strength * (1 - d / 190)})`;
                         ctx.beginPath();
                         ctx.moveTo(a.x, a.y);
-                        ctx.lineTo(pointer.x, pointer.y);
+                        ctx.lineTo(ax, ay);
                         ctx.stroke();
                     }
                 }
@@ -161,8 +177,24 @@ const NetworkBackground = () => {
                 pointer.y = null;
             }
         };
-        const onMouseMove = (e) => setPointer(e.clientX, e.clientY);
-        const onTouchMove = (e) => e.touches[0] && setPointer(e.touches[0].clientX, e.touches[0].clientY);
+        // Real mice only: phones fire fake mouse events after a tap, which would leave a stuck attractor.
+        const onMouseMove = (e) => { if (e.pointerType === "mouse") setPointer(e.clientX, e.clientY); };
+        const onTouchStart = (e) => {
+            const t = e.touches[0];
+            if (!t || e.touches.length > 1) { touch.moved = true; return; }
+            touch.x = t.clientX; touch.y = t.clientY; touch.t = performance.now(); touch.moved = false;
+        };
+        const onTouchMove = (e) => {
+            const t = e.touches[0];
+            if (t && Math.hypot(t.clientX - touch.x, t.clientY - touch.y) > 10) touch.moved = true;
+        };
+        const onTouchEnd = () => {
+            if (touch.moved || performance.now() - touch.t > 300) return;
+            const rect = canvas.getBoundingClientRect();
+            const now = performance.now();
+            pulse.x = touch.x - rect.left; pulse.y = touch.y - rect.top;
+            pulse.start = now; pulse.end = now + PULSE_MS;
+        };
         const clearPointer = () => { pointer.x = null; pointer.y = null; };
         const onVisibility = () => { if (!document.hidden) start(); };
 
@@ -176,9 +208,10 @@ const NetworkBackground = () => {
         start();
         observer.observe(canvas);
         window.addEventListener("resize", resize);
-        window.addEventListener("mousemove", onMouseMove);
+        window.addEventListener("pointermove", onMouseMove);
+        window.addEventListener("touchstart", onTouchStart, { passive: true });
         window.addEventListener("touchmove", onTouchMove, { passive: true });
-        window.addEventListener("touchend", clearPointer);
+        window.addEventListener("touchend", onTouchEnd);
         document.addEventListener("mouseleave", clearPointer);
         document.addEventListener("visibilitychange", onVisibility);
 
@@ -186,9 +219,10 @@ const NetworkBackground = () => {
             if (frameId !== null) cancelAnimationFrame(frameId);
             observer.disconnect();
             window.removeEventListener("resize", resize);
-            window.removeEventListener("mousemove", onMouseMove);
+            window.removeEventListener("pointermove", onMouseMove);
+            window.removeEventListener("touchstart", onTouchStart);
             window.removeEventListener("touchmove", onTouchMove);
-            window.removeEventListener("touchend", clearPointer);
+            window.removeEventListener("touchend", onTouchEnd);
             document.removeEventListener("mouseleave", clearPointer);
             document.removeEventListener("visibilitychange", onVisibility);
         };
