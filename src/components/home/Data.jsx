@@ -8,21 +8,21 @@ const Data = () => {
 
         setTimeout(() => {
             homeData.querySelector(".home__title").classList.add("show");
-        }, 6500);
+        }, 2700);
 
         setTimeout(() => {
             homeData.querySelector(".home__subtitle").classList.add("show");
-        }, 6900);
+        }, 3000);
 
         setTimeout(() => {
             homeData.querySelector(".home__description").classList.add("show");
-        }, 7300);
+        }, 3300);
 
         setTimeout(() => {
             homeData.querySelectorAll(".button").forEach((button) => {
                 button.classList.add("show");
             })
-        }, 5000);
+        }, 2500);
     }, []);
 
     

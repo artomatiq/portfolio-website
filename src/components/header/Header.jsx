@@ -23,7 +23,7 @@ const Header = () => {
         hiddenHeaderElements.forEach(element => {
             setTimeout(() => {
                 element.classList.add('header-show');
-            }, 5500);
+            }, 2700);
         })
 
         const logo = document.querySelector('.nav__logo')
@@ -32,7 +32,7 @@ const Header = () => {
         setTimeout(() => {
             logo.classList.add('show');
             toggle.classList.add('show');
-        }, 5500);
+        }, 2700);
 
     }, []);
 

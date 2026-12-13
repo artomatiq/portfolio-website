@@ -12,7 +12,7 @@ const Home = () => {
 
         const timer = setTimeout(() => {
             profilePic.classList.add("show");
-        }, 5000);
+        }, 2500);
 
         // Photo tilts gently toward the cursor (desktop); it also floats continuously via CSS.
         const tilt = document.querySelector(".home__img-tilt");
