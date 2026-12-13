@@ -106,6 +106,8 @@
     inset: 0;
     width: 100vw;
     height: 100vh;
+    height: 100lvh; /* largest viewport: stays put when mobile browser bars show/hide */
+    bottom: auto;
     z-index: 0;
     pointer-events: none;
   }

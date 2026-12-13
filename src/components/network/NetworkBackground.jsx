@@ -24,22 +24,37 @@ const NetworkBackground = () => {
         let last = performance.now();
         let slowFrames = 0;
 
+        const makePoint = () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: (Math.random() - 0.5) * 0.35,
+            r: Math.random() * 1.8 + 1.2,
+            c: colors[Math.floor(Math.random() * colors.length)],
+        });
+
+        // Phones fire resize events while scrolling (browser bars sliding in/out).
+        // Never re-seed: skip if the size didn't change, otherwise keep every dot and
+        // just rescale positions, adding or dropping a few to match the new area.
         const resize = () => {
-            const dpr = 1;
-            width = canvas.offsetWidth;
-            height = canvas.offsetHeight;
-            canvas.width = width * dpr;
-            canvas.height = height * dpr;
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            const w = canvas.offsetWidth;
+            const h = canvas.offsetHeight;
+            if (w === width && h === height) return;
+            const sx = width ? w / width : 1;
+            const sy = height ? h / height : 1;
+            width = w;
+            height = h;
+            canvas.width = width;
+            canvas.height = height;
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
             const count = Math.round(Math.min(maxPoints, Math.max(30, (width * height) / 16000)));
-            points = Array.from({ length: count }, () => ({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                vx: (Math.random() - 0.5) * 0.35,
-                vy: (Math.random() - 0.5) * 0.35,
-                r: Math.random() * 1.8 + 1.2,
-                c: colors[Math.floor(Math.random() * colors.length)],
-            }));
+            for (const p of points) {
+                p.x *= sx;
+                p.y *= sy;
+            }
+            if (points.length > count) points.length = count;
+            while (points.length < count) points.push(makePoint());
+            if (frameId === null) draw();
         };
 
         const linkDist = () => Math.min(150, Math.max(95, width / 11));
