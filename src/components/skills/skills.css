@@ -136,3 +136,21 @@
         /* font-size: var(--small-font-size); */
     }
 }
+/* phones: every skills box gets the same width */
+@media screen and (max-width: 576px) {
+    .skills__container {
+        flex-direction: column;
+        align-items: stretch;
+        row-gap: 2rem;
+    }
+
+    .full-stack {
+        width: 100%;
+    }
+
+    .skills__content {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 1.75rem 1.5rem;
+    }
+}

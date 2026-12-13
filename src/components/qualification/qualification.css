@@ -115,6 +115,11 @@
     .qualification__button {
         margin: 0 var(--mb-0-75)
     }
+
+    /* fill the padded container so the timeline clears the fixed social rail */
+    .qualification__content {
+        width: 100%;
+    }
 }
 
 @media screen and (max-width: 350px) {

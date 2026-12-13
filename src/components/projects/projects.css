@@ -423,3 +423,29 @@
         padding-left: 0.5rem;
     }
 }
+/* phones: keep project text clear of the fixed social rail */
+@media screen and (max-width: 576px) {
+    .project-info {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 100%;
+        padding-left: 2.25rem;
+        padding-right: 1.25rem;
+    }
+
+    .project-title {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .project-description,
+    .project-description.tweety,
+    .project-description.ccs-ticket {
+        padding-left: 0;
+        width: 100%;
+    }
+
+    .project-buttons {
+        padding-left: 0;
+    }
+}

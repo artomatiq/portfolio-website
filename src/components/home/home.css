@@ -450,7 +450,7 @@
 } */
 @media screen and (max-width: 576px) {
     .home__social {
-        left: 10px;
+        left: 8px;
         row-gap: 1rem;
     }
 

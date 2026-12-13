@@ -255,8 +255,9 @@
     }
     .container {
       margin: 0;
-      padding-left: var(--mb-1);
-      padding-right: var(--mb-1);
+      /* clear the fixed social rail on the left; symmetric so centered content stays centered */
+      padding-left: 2.25rem;
+      padding-right: 2.25rem;
     }
     .button {
       padding: 1.25rem;
