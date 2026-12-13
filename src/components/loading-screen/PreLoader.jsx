@@ -85,6 +85,7 @@ const PreLoader = () => {
                     fvx: Math.cos(da) * drift,
                     fvy: Math.sin(da) * drift,
                     delayIn: Math.random() * 400,
+                    appearAt: Math.random() * 650, // staggered entrance during the float
                     delayOut: Math.random() * 200,
                     r: dotR * (0.8 + Math.random() * 0.5),
                     c: COLORS[Math.floor(Math.random() * COLORS.length)],
@@ -109,7 +110,6 @@ const PreLoader = () => {
                 const f = t / 16.67; // frames elapsed at 60fps, for drift distance
                 ctx.clearRect(0, 0, width, height);
                 let alpha = 0.85;
-                if (t < 300) alpha = 0.85 * (t / 300);
                 if (t > HOLD_END + 500) alpha = 0.85 * (1 - clamp01((t - HOLD_END - 500) / (END - HOLD_END - 500)));
                 if (t > HOLD_END + 200 && bgRef.current) {
                     bgRef.current.style.opacity = String(1 - clamp01((t - HOLD_END - 200) / (END - HOLD_END - 400)));
@@ -138,9 +138,12 @@ const PreLoader = () => {
                         x = d.tx + (d.ex - d.tx) * p + d.fvx * after;
                         y = d.ty + (d.ey - d.ty) * p + d.fvy * after;
                     }
-                    ctx.fillStyle = `rgba(${d.c}, ${alpha})`;
+                    // each dot fades in and grows from a pinpoint, like stars appearing
+                    const ap = easeOutCubic(clamp01((t - d.appearAt) / 450));
+                    if (ap <= 0) continue;
+                    ctx.fillStyle = `rgba(${d.c}, ${alpha * ap})`;
                     ctx.beginPath();
-                    ctx.arc(x, y, d.r, 0, Math.PI * 2);
+                    ctx.arc(x, y, d.r * (0.15 + 0.85 * ap), 0, Math.PI * 2);
                     ctx.fill();
                 }
                 if (t < END) {
