@@ -5,7 +5,7 @@ const Social = () => {
         <div className="home__social">
             <a 
             href="https://github.com/artomatiq" 
-            className="home__social-icon" 
+            className="home__social-icon" aria-label="GitHub" 
             rel="noreferrer"
             target="_blank">
                 <i className="uil uil-github-alt"></i>
@@ -13,7 +13,7 @@ const Social = () => {
 
             <a 
             href="https://www.linkedin.com/in/artomatiq/" 
-            className="home__social-icon" 
+            className="home__social-icon" aria-label="LinkedIn" 
             rel="noreferrer"
             target="_blank">
                 <i className="uil uil-linkedin-alt"></i>

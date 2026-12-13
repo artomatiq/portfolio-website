@@ -22,7 +22,7 @@ const Footer = () => {
                 <div className="footer__social">
                     <a 
                     href="https://github.com/artomatiq" 
-                    className="footer__social-icon" 
+                    className="footer__social-icon" aria-label="GitHub" 
                     rel="noreferrer"
                     target="_blank"
                     >
@@ -31,7 +31,7 @@ const Footer = () => {
 
                     <a 
                     href="https://www.linkedin.com/in/artomatiq/" 
-                    className="footer__social-icon" 
+                    className="footer__social-icon" aria-label="LinkedIn" 
                     rel="noreferrer"
                     target="_blank"
                     >

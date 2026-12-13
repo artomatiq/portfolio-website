@@ -91,6 +91,7 @@
 
 .home__subtitle {
     letter-spacing: 2px;
+    color: var(--text-color);
 
     position: relative;
     font-size: var(--h3-font-size);
@@ -167,7 +168,7 @@
 }
 
 .home__img {
-    background: url(../../assets/profile.jpg);
+    /* image set inline in Home.jsx from /public/img so index.html can preload it */
     background-position: center;
     background-size: cover;
     order: 0;

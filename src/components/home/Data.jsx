@@ -32,9 +32,9 @@ const Data = () => {
     return (
         <div className="home__data">
             <h1 className="home__title hide">Art</h1>
-            <h3 className="home__subtitle hide">
+            <h2 className="home__subtitle hide">
                 Software Engineer
-            </h3>
+            </h2>
             <p className="home__description hide">
                 Hello, I'm Art.
                 <br />

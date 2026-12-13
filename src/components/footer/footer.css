@@ -53,6 +53,12 @@
 .footer__copy {
     text-align: center;
     padding: 2rem;
+    color: #b8b8b8; /* WCAG AA contrast on the dark footer */
+}
+
+.footer__link {
+    display: inline-block;
+    padding: 0.35rem 0; /* 24px+ tap targets */
 }
 
 @media screen and (max-width: 576px) {

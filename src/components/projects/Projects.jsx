@@ -1,10 +1,11 @@
 import React, { useEffect } from 'react';
 import './projects.css';
 
-import fourkitesImg from '../../assets/fourkites-dispatch-bot.jpg'
-import e2openImg from '../../assets/e2open-freight-bots.jpg'
-import schoolLinksImg from '../../assets/servicenow-school-links.jpg'
+import fourkitesImg from '../../assets/fourkites-dispatch-bot.webp'
+import e2openImg from '../../assets/e2open-freight-bots.webp'
+import schoolLinksImg from '../../assets/servicenow-school-links.webp'
 
+import LazyVideo from './LazyVideo'
 import tweetyBirdVid from '../../assets/trimmed.mp4'
 import ccsWebsiteDemoVid from '../../assets/CCS_Website_Demo.mp4'
 
@@ -73,6 +74,7 @@ const Portfolio = () => {
                                 allow="autoplay; encrypted-media"
                                 allowFullScreen
                                 title="CCS Ticket Platform Demo"
+                                loading="lazy"
                             />
                             <div className="smartphone-screen-overlay" />
                         </div>
@@ -89,7 +91,7 @@ const Portfolio = () => {
 
                 <div className='project-container fourkites'>
                     <div className="project-image">
-                        <img className='project' src={fourkitesImg} alt='AI dispatch bot architecture diagram' draggable="false" />
+                        <img className='project' src={fourkitesImg} alt='AI dispatch bot architecture diagram' draggable="false" loading="lazy" decoding="async" />
                     </div>
                     <div className="project-info">
                         <h2 className='project-title hide'>AI Dispatch Bot</h2>
@@ -102,7 +104,7 @@ const Portfolio = () => {
 
                 <div className='project-container e2open'>
                     <div className="project-image">
-                        <img className='project' src={e2openImg} alt='e2open freight bots architecture diagram' draggable="false" />
+                        <img className='project' src={e2openImg} alt='e2open freight bots architecture diagram' draggable="false" loading="lazy" decoding="async" />
                     </div>
                     <div className="project-info">
                         <h2 className='project-title hide'>e2open Freight Bots</h2>
@@ -116,7 +118,7 @@ const Portfolio = () => {
 
                 <div className='project-container school-links'>
                     <div className="project-image">
-                        <img className='project' src={schoolLinksImg} alt='School links Chrome extension on a sample ticket' draggable="false" />
+                        <img className='project' src={schoolLinksImg} alt='School links Chrome extension on a sample ticket' draggable="false" loading="lazy" decoding="async" />
                     </div>
                     <div className="project-info">
                         <h2 className='project-title hide'>ServiceNow School Links Extension</h2>
@@ -130,7 +132,7 @@ const Portfolio = () => {
                 <div className='project-container ccs-website'>
                     <div className="project-image">
                         {/* <video className='project hide' id='ccs-website' src={ccsWebsiteDemoVid} draggable="false" loop autoPlay muted playsInline onClick={handleCcsWebsiteClick} /> */}
-                        <video className='project' id='ccs-website' src={ccsWebsiteDemoVid} draggable="false" loop autoPlay muted playsInline onClick={handleCcsWebsiteClick} />
+                        <LazyVideo className='project' id='ccs-website' src={ccsWebsiteDemoVid} onClick={handleCcsWebsiteClick} />
                     </div>
                     <div className="project-info">
                         <h2 className='project-title hide'>Courier Business Website</h2>
@@ -145,7 +147,7 @@ const Portfolio = () => {
                 <div className='project-container tweety'>
                     <div className="project-image">
                         {/* <video className='project hide' id='tweety-bird' src={tweetyBirdVid} draggable="false" loop autoPlay muted playsInline onClick={handleTweetyClick} /> */}
-                        <video className='project' id='tweety-bird' src={tweetyBirdVid} draggable="false" loop autoPlay muted playsInline onClick={handleTweetyClick} />
+                        <LazyVideo className='project' id='tweety-bird' src={tweetyBirdVid} onClick={handleTweetyClick} />
                     </div>
                     <div className="project-info">
                         <h2 className='project-title hide'>Tweety Bird: The X-Scape</h2>

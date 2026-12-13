@@ -5,20 +5,29 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
-      name="Artomatiq Portfolio"
-      content="Web site created using create-react-app"
+      name="description"
+      content="Art Vardanyan, software engineer in Charlotte, NC. I build production AWS serverless and applied AI systems. Projects, skills, experience and resume."
     />
 
     <!-- Favicon -->
     <link rel="icon" href="favicon.png" type="image/png">
 
-    <!-- Stylesheets -->
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'/>
-    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
-    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.1/css/boxicons.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <!-- Hero photo: start downloading right away (it's the largest element on first view) -->
+    <link rel="preload" as="image" href="/img/profile.webp" type="image/webp" fetchpriority="high">
 
-    <title>Artomatiq Portfolio</title>
+    <!-- Third-party CSS loads without blocking the first paint (the preloader covers the swap) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.1/css/boxicons.min.css" media="print" onload="this.media='all'">
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap">
+      <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
+    </noscript>
+
+    <title>Art Vardanyan | Software Engineer</title>
   </head>
   <body style="scroll-behavior: smooth;">
     <div id="root"></div>

@@ -48,7 +48,7 @@ const Home = () => {
             <div className="home__container">
                 <div className="home__img-float">
                     <div className="home__img-tilt">
-                        <div className="home__img hide">
+                        <div className="home__img hide" style={{ backgroundImage: `url(${process.env.PUBLIC_URL}/img/profile.webp)` }}>
                             {/* <img src={profilePic} alt="profile pic"/> */}
                         </div>
                     </div>

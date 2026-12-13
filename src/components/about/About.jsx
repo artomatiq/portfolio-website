@@ -1,6 +1,6 @@
 import React from "react";
 import './about.css'
-import AboutImg from '../../assets/about.jpg'
+import AboutImg from '../../assets/about.webp'
 import CV from '../../assets/cv.pdf'
 
 const About = () => {
@@ -10,7 +10,7 @@ const About = () => {
 
             <div className="about__container container subsection grid hide">
                 <div className="about__frame">
-                    <img src={AboutImg} alt="Art Vardanyan" className="about__img" />
+                    <img src={AboutImg} alt="Art Vardanyan" className="about__img" width="800" height="800" loading="lazy" decoding="async" />
                 </div>
 
                 <div className="about__data">
