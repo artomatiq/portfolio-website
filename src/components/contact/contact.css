@@ -261,3 +261,15 @@ input::-webkit-selection {
         height: 15rem;
     }
 }
+/* desktop: fixed, even gap between the quote circle and the form, centered as a pair */
+@media screen and (min-width: 993px) {
+    .contact__container {
+        grid-template-columns: 300px minmax(0, 472px);
+        column-gap: 7rem;
+        justify-content: center;
+    }
+
+    .contact__quote {
+        margin-left: 0;
+    }
+}
