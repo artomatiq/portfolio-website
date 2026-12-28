@@ -46,6 +46,9 @@ const Header = () => {
 
     const linkClass = (id) => (active === id ? 'nav__link active-link' : 'nav__link');
 
+    // On phones the links live in a bottom sheet: close it once a section is picked.
+    const closeMenu = () => showMenu(false);
+
     const scrollToTop = (e) => {
         if (e) {
             e.preventDefault();
@@ -85,37 +88,37 @@ const Header = () => {
                 <div className={Toggle ? 'nav__menu show-menu' : 'nav__menu'}>
                     <ul className="nav__list grid">
                         <li className="nav__item header-hidden">
-                            <a href="#home" className={linkClass('home')} onClick={scrollToTop}>
+                            <a href="#home" className={linkClass('home')} onClick={(e) => { scrollToTop(e); closeMenu(); }}>
                                 <i className="uil uil-estate nav__icon"></i>Home
                             </a>
                         </li>
 
                         <li className="nav__item header-hidden">
-                            <a href="#portfolio" className={linkClass('portfolio')}>
+                            <a href="#portfolio" className={linkClass('portfolio')} onClick={closeMenu}>
                                 <i className="uil uil-scenery nav__icon"></i>Projects
                             </a>
                         </li>
 
                         <li className="nav__item header-hidden">
-                            <a href="#about" className={linkClass('about')}>
+                            <a href="#about" className={linkClass('about')} onClick={closeMenu}>
                                 <i className="uil uil-user nav__icon"></i>About
                             </a>
                         </li>
 
                         <li className="nav__item header-hidden">
-                            <a href="#skills" className={linkClass('skills')}>
+                            <a href="#skills" className={linkClass('skills')} onClick={closeMenu}>
                                 <i className="uil uil-file-alt nav__icon"></i>Skills
                             </a>
                         </li>
 
                         <li className="nav__item header-hidden">
-                            <a href="#qualification" className={linkClass('qualification')}>
+                            <a href="#qualification" className={linkClass('qualification')} onClick={closeMenu}>
                                 <i className="uil uil-file-alt nav__icon"></i>My Journey
                             </a>
                         </li>
 
                         <li className="nav__item header-hidden">
-                            <a href="#contact" className={linkClass('contact')}>
+                            <a href="#contact" className={linkClass('contact')} onClick={closeMenu}>
                                 <i className="uil uil-message nav__icon"></i>Contact
                             </a>
                         </li>

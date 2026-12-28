@@ -114,6 +114,7 @@
         box-shadow: 0 -1px 4px rgba(0, 0, 0, 0.15);
         border-radius: 1.5rem 1.5rem 0 0;
         transition: 0.3s;
+        z-index: 1; /* sit above the bar's own logo and toggle while open */
     }
 
     .show-menu {
@@ -168,11 +169,11 @@
     .header {
         top: initial;
         bottom: 0;
-        width: auto;
     }
     .nav {
         height: var(--header-height);
-        
+        margin-left: 1.5rem;
+        margin-right: 1.5rem;
     }
     .nav__menu {
         padding: 2rem 0.25rem 4rem;
